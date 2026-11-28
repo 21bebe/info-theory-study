@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S1–S6 講義まとめ（穴埋め完全版）｜情報理論</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem("it_study_theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="s">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">H(X)</span>
+        <span class="brand-text">情報理論 テスト対策</span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a class="nav-link" href="index.html">ホーム・公式</a>
+        <a class="nav-link active" href="s1-6.html">S1–6 講義</a>
+        <a class="nav-link" href="m1-6.html">M1–6 演習</a>
+        <a class="nav-link" href="past-exams.html">過去問 R5・R7</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button">🌙 ダーク</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <div class="page-eyebrow">Lecture Notes S1–S6</div>
+      <h1 class="page-title">S1–S6 講義まとめ（穴埋め完全版＆重要ポイント）</h1>
+      <p class="page-desc">プリントの空欄をすべて埋めて色付き枠で強調しています。確認テストしたいときは右のボタンで穴埋めを隠せます。</p>
+    </section>
+
+    <div class="sticky-toolbar">
+      <div class="toolbar-row">
+        <div class="pill-group" aria-label="講義ジャンプ">
+          <a class="pill" href="#s1">S1 確率</a>
+          <a class="pill" href="#s2">S2 情報量</a>
+          <a class="pill" href="#s3">S3 結合/条件付</a>
+          <a class="pill" href="#s4">S4 情報源</a>
+          <a class="pill" href="#s5">S5 マルコフ</a>
+          <a class="pill" href="#s6">S6 符号化</a>
+        </div>
+        <button id="toggle-blanks-btn" class="btn btn-sm" type="button">🙈 穴埋めを隠して確認</button>
+      </div>
+    </div>
+
+    <div id="s-content"></div>
+  </main>
+
+  <footer class="site-footer">
+    情報理論 テスト対策ノート ／ S1–S6 講義プリント完全まとめ
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="js/data-s.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
