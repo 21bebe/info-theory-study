@@ -199,6 +199,14 @@
 
     // 3. Build Cross-page Search Index
     const searchItems = [];
+    (window.SUMMARY_DATA || []).forEach(u => {
+      searchItems.push({
+        badge: `${u.code} 要点`,
+        title: `${u.code} 要点まとめ：${u.title}`,
+        text: stripHtml(u.oneliner + " " + u.points.join(" ") + " " + u.trap),
+        url: `summary.html#${u.id}`
+      });
+    });
     (window.S_DATA || []).forEach(u => {
       u.topics.forEach(t => {
         searchItems.push({
@@ -457,11 +465,47 @@
     bindProblemInteractions(root, allIds, "exams-progress");
   }
 
+  /* ---------- Page: SUMMARY (Easy-to-understand Key Points) ---------- */
+  function initSummaryPage() {
+    const root = document.getElementById("summary-content");
+    if (!root || !window.SUMMARY_DATA) return;
+
+    root.innerHTML = window.SUMMARY_DATA.map(u => `
+      <section class="unit-section" id="${u.id}">
+        <div class="unit-banner">
+          <h2><span class="unit-code">${u.code}</span> ${u.title}</h2>
+          <div class="pill-group">
+            <a class="meta-chip link-chip" href="${u.sUrl}">穴埋め詳細 →</a>
+            <a class="meta-chip link-chip" href="${u.mUrl}">対応演習 →</a>
+          </div>
+        </div>
+        <article class="topic-card">
+          <div class="callout tip" style="margin-top:0;">
+            <div class="callout-title">💡 一言でいうと？</div>
+            <div>${u.oneliner}</div>
+          </div>
+          <h3 style="margin-top:14px;">ここだけ押さえる重要ポイント</h3>
+          <ul class="note-list">
+            ${u.points.map(pt => `<li>${pt}</li>`).join("")}
+          </ul>
+          <div class="callout warn" style="margin-top:14px;">
+            <div class="callout-title">⚠️ つまずき・ひっかけ注意</div>
+            <div>${u.trap}</div>
+          </div>
+          <div style="font-size:0.84rem;color:var(--text-muted);margin-top:10px;">
+            <strong>📝 過去問での出題：</strong>${u.examRef}
+          </div>
+        </article>
+      </section>
+    `).join("");
+  }
+
   /* ---------- Bootstrap ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     const page = document.body.getAttribute("data-page");
     if (page === "index") initIndexPage();
+    else if (page === "summary") initSummaryPage();
     else if (page === "s") initSPage();
     else if (page === "m") initMPage();
     else if (page === "exams") initExamsPage();

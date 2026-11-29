@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>超わかりやすい要点まとめ（S1–S6）｜情報理論</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem("it_study_theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="summary">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">H(X)</span>
+        <span class="brand-text">情報理論 テスト対策</span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a class="nav-link" href="index.html">ホーム・公式</a>
+        <a class="nav-link active" href="summary.html">要点まとめ</a>
+        <a class="nav-link" href="s1-6.html">S1–6 穴埋め</a>
+        <a class="nav-link" href="m1-6.html">M1–6 演習</a>
+        <a class="nav-link" href="past-exams.html">過去問</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button">🌙 ダーク</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <div class="page-eyebrow">Quick &amp; Clear Study Guide</div>
+      <h1 class="page-title">講義資料の超わかりやすい要点まとめ（S1–S6）</h1>
+      <p class="page-desc">難しい用語をかみ砕いて、「一言でいうと何か」「テストで使う手順」「よくあるひっかけ」だけをギュッとまとめました。</p>
+    </section>
+
+    <div class="sticky-toolbar">
+      <div class="toolbar-row">
+        <div class="pill-group" aria-label="単元ジャンプ">
+          <a class="pill" href="#sum-s1">S1 確率</a>
+          <a class="pill" href="#sum-s2">S2 情報量</a>
+          <a class="pill" href="#sum-s3">S3 結合/条件付</a>
+          <a class="pill" href="#sum-s4">S4 情報源</a>
+          <a class="pill" href="#sum-s5">S5 定常分布</a>
+          <a class="pill" href="#sum-s6">S6 符号化</a>
+          <a class="pill" href="#exam-checklist">直前5カ条</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px;">
+      <div style="font-weight:700;font-size:0.95rem;color:var(--accent);margin-bottom:8px;">🗺️ 全体のつながり（5秒で全体像をつかむ）</div>
+      <p style="margin:0;font-size:0.92rem;">
+        <strong>S1 確率（土台）</strong> → <strong>S2 情報量・エントロピー</strong>（1つの事象の予想しにくさ） → <strong>S3 結合・条件付き</strong>（2つの事象の関係） → <strong>S4–S5 マルコフ情報源</strong>（前の状態に依存する変化と落ち着いた割合） → <strong>S6 符号化</strong>（0と1で短く・正しく送るルール）
+      </p>
+    </div>
+
+    <div id="summary-content"></div>
+
+    <section id="exam-checklist" class="card" style="border-left:4px solid var(--success);">
+      <h2 style="margin:0 0 10px;font-size:1.12rem;color:var(--success);">✅ テスト本番・計算ミス防止の5カ条</h2>
+      <ol class="note-list">
+        <li><strong>既約分数・小数桁数の指定チェック</strong>：「既約分数表示せよ」なら約分し切る、「小数第2位まで」なら桁数をそろえる。</li>
+        <li><strong>エントロピーは必ずプラス（$\ge 0$）</strong>：計算結果がマイナスになったら符号ミス！</li>
+        <li><strong>遷移確率行列は「横（各行）の和が必ず $1$」</strong>：$\mathbf{P}$ も $\mathbf{P}^2$ も $\boldsymbol{\pi}(k)$ も、計算したら必ず足して $1$ か確認。</li>
+        <li><strong>状態遷移図の「0」と「1」の左右を確認</strong>：図と解答欄で順番が逆のひっかけ（R5 問5）に要注意。</li>
+        <li><strong>符号の判定は「瞬時 → 一意」の順番で</strong>：瞬時 ○ なら一意も即 ○。瞬時 × のときだけ反例かクラフト和 $>1$ を確認。</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    情報理論 テスト対策ノート ／ S1–S6 超わかりやすい要点まとめ
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="js/data-summary.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

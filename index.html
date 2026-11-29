@@ -26,9 +26,10 @@
       </a>
       <nav class="nav-links" aria-label="メインナビゲーション">
         <a class="nav-link active" href="index.html">ホーム・公式</a>
-        <a class="nav-link" href="s1-6.html">S1–6 講義</a>
+        <a class="nav-link" href="summary.html">要点まとめ</a>
+        <a class="nav-link" href="s1-6.html">S1–6 穴埋め</a>
         <a class="nav-link" href="m1-6.html">M1–6 演習</a>
-        <a class="nav-link" href="past-exams.html">過去問 R5・R7</a>
+        <a class="nav-link" href="past-exams.html">過去問</a>
       </nav>
       <div class="header-actions">
         <button id="theme-toggle" class="icon-btn" type="button">🌙 ダーク</button>
@@ -45,12 +46,24 @@
 
     <div id="home-progress" class="progress-panel" aria-live="polite"></div>
 
-    <section class="grid-3" aria-label="学習コンテンツ">
+    <section class="grid-2" style="margin-bottom:24px;" aria-label="学習コンテンツ">
+      <a class="nav-card" href="summary.html" style="border-color:var(--accent-border);">
+        <div>
+          <span class="nav-card-tag">まずはここから！</span>
+          <h2>超わかりやすい要点まとめ</h2>
+          <p>S1–S6の大事なことだけを噛み砕いて整理。一言まとめ・解き方のコツ・ひっかけ注意・直前チェック5カ条付き。</p>
+        </div>
+        <div class="nav-card-footer">
+          <span>S1–S6 要点を見る</span>
+          <span>→</span>
+        </div>
+      </a>
+
       <a class="nav-card" href="s1-6.html">
         <div>
-          <span class="nav-card-tag">講義まとめ</span>
+          <span class="nav-card-tag">講義プリント</span>
           <h2>S1–S6 穴埋め完全版</h2>
-          <p>確率・情報量・エントロピー・マルコフ情報源・符号化の全穴埋めと重要ポイントを整理。穴埋めを隠して確認も可。</p>
+          <p>確率・情報量・エントロピー・マルコフ情報源・符号化の全穴埋めを収録。穴埋めを隠して暗記確認も可。</p>
         </div>
         <div class="nav-card-footer">
           <span>全6回分を見る</span>
@@ -109,6 +122,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script defer src="js/data-formulas.js"></script>
+  <script defer src="js/data-summary.js"></script>
   <script defer src="js/data-s.js"></script>
   <script defer src="js/data-m.js"></script>
   <script defer src="js/data-exams.js"></script>
