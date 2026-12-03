@@ -1,133 +1,145 @@
-/* 重要公式チートシート データ */
+/* 重要公式チートシート データ（問題が解ける実戦版） */
 window.FORMULAS_DATA = [
   {
     id: "f-prob",
-    title: "確率・条件付き確率・独立",
+    title: "① 確率・条件付き確率・独立",
     ref: "S1 / M1",
     refUrl: "s1-6.html#s1",
     items: [
       {
-        name: "条件付き確率と乗法定理",
-        math: "$$P(A|B) = \\frac{P(A \\cap B)}{P(B)}, \\quad P(A \\cap B) = P(B)P(A|B) = P(A)P(B|A)$$",
-        note: "排反 ($A \\cap B = \\emptyset$) なら $0$、$B \\subset A$ なら $1$。"
+        name: "条件付き確率（縦棒の「右側」が分母！）",
+        math: "$$P(A|B) = \\frac{P(A \\cap B)}{P(B)}, \\qquad P(B|A) = \\frac{P(A \\cap B)}{P(A)}$$",
+        note: "例：かぶりなし($\\emptyset$)なら $0$、$B \\subset A$ なら $1$。戻さない取り出しは分母を1減らす（10個→9個）。"
       },
       {
-        name: "全確率の公式",
-        math: "$$P(C) = P(A)P(C|A) + P(B)P(C|B) \\quad (A \\cap B = \\emptyset,\\ C \\subset A \\cup B)$$",
-        note: "周辺確率を求める際に頻出。"
+        name: "「A または B」の確率（かぶりを1回引く）",
+        math: "$$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$$",
+        note: "R5 問1（エースまたはハート）で使用。"
       },
       {
-        name: "事象の独立条件",
-        math: "$$P(A \\cap B) = P(A)P(B) \\iff P(A|B) = P(A)$$",
-        note: "R7 問2 で出題。"
+        name: "独立かどうかの判定（掛け算して一致すれば ○）",
+        math: "$$P(A) \\times P(B) = P(A \\cap B) \\quad \\text{なら独立（○）}$$",
+        note: "または $P(A|B) = P(A)$ でも独立（○）。R7 問2 で出題。"
       }
     ]
   },
   {
     id: "f-entropy",
-    title: "情報量とエントロピー",
+    title: "② エントロピーの計算（テスト必出！）",
     ref: "S2 / M2",
     refUrl: "s1-6.html#s2",
     items: [
       {
-        name: "自己情報量",
-        math: "$$I(E) = -\\log_2 P(E) = \\log_2 \\frac{1}{P(E)} \\text{ [bit]}$$",
-        note: "独立な2事象では $I(E_1 \\cap E_2) = I(E_1) + I(E_2)$。"
+        name: "基本のやり方：「− 確率 × log₂(確率)」を全部足す",
+        math: "$$H = -p_1\\log_2 p_1 - p_2\\log_2 p_2 - \\cdots \\quad (\\text{答えは必ず } 0 \\text{ 以上！})$$",
+        note: "確率 $0$ の項は $0$ として無視する。100%確定 $(1, 0)$ なら $H = 0$。"
       },
       {
-        name: "エントロピー（平均情報量）",
-        math: "$$H(E) = -\\sum_{i=1}^N P(e_i)\\log_2 P(e_i) \\quad (0\\log_2 0 = 0)$$",
-        note: "最大値は等確率 $P(e_i)=1/N$ のとき $H_{\\max} = \\log_2 N$。"
+        name: "手計算の最強テク：分数は「引き算」にバラす！",
+        math: "$$\\log_2 \\frac{a}{b} = \\log_2 a - \\log_2 b, \\qquad \\log_2 \\frac{1}{b} = -\\log_2 b$$",
+        note: "例：$-\\frac{7}{10}\\log_2\\frac{7}{10} = -0.7(\\log_2 7 - \\log_2 10) = -0.7(2.8 - 3.3) = +0.35$。"
       },
       {
-        name: "2元エントロピー関数",
-        math: "$$H(p) = -p\\log_2 p - (1-p)\\log_2(1-p)$$",
-        note: "$p=0.5$ で最大値 $1$、$p=0,1$ で最小値 $0$、左右対称。"
+        name: "最大エントロピー（全員同じ確率のとき）",
+        math: "$$N\\text{ 通りが全部等確率 }\\frac{1}{N} \\implies H_{\\max} = \\log_2 N$$",
+        note: "例：サイコロなら $\\log_2 6$、26文字なら $\\log_2 26$、コインなら $\\log_2 2 = 1$。"
       }
     ]
   },
   {
     id: "f-joint",
-    title: "結合・条件付エントロピーと連鎖律",
+    title: "③ 結合・条件付きエントロピー（表のどこを見るか）",
     ref: "S3 / M3",
     refUrl: "s1-6.html#s3",
     items: [
       {
-        name: "結合エントロピー",
-        math: "$$H(E, \\mathcal{E}) = -\\sum_{i=1}^N \\sum_{j=1}^M P(e_i, \\varepsilon_j)\\log_2 P(e_i, \\varepsilon_j)$$",
-        note: ""
+        name: "表の「どこ」を使って計算するか（4パターン）",
+        html: `
+          <ul class="note-list" style="font-size:0.86rem;margin:4px 0;">
+            <li><strong>$H(G, A)$</strong>（カンマあり）＝ 表の<strong>中にある全マス</strong>をそのまま使う</li>
+            <li><strong>$H(A)$</strong>（1文字だけ）＝ 表の<strong>端っこの合計</strong>だけを使う</li>
+            <li><strong>$H(G|\\text{雪})$</strong>（右が具体的）＝ <strong>その1列だけ</strong>を取り出し、<strong>列の合計で割って和を1にしてから</strong>計算！</li>
+            <li><strong>$H(G|A)$</strong>（右が大文字）＝ 下の<strong>引き算</strong>で一発！</li>
+          </ul>
+        `,
+        note: "R7 問4：「雪」列が 6/10 と 1/10（計 7/10）→ 合計で割って 6/7 と 1/7 で計算！"
       },
       {
-        name: "条件付きエントロピー",
-        math: "$$H(E|\\mathcal{E}) = \\sum_{j=1}^M P(\\varepsilon_j) H(E|\\varepsilon_j) = -\\sum_{i,j} P(e_i,\\varepsilon_j)\\log_2 P(e_i|\\varepsilon_j)$$",
-        note: ""
+        name: "連鎖律（引き算で一発計算＆検算！）",
+        math: "$$H(A, B) = H(A) + H(B|A) \\iff H(B|A) = H(A, B) - H(A)$$",
+        note: "先に出た文字（$A$）が、後ろの縦棒の右側にも来る！"
       },
       {
-        name: "連鎖律（最重要）",
-        math: "$$H(E, \\mathcal{E}) = H(\\mathcal{E}) + H(E|\\mathcal{E}) = H(E) + H(\\mathcal{E}|E)$$",
-        note: "R5 問3・R7 問4 で出題。"
-      },
-      {
-        name: "大小関係（シャノンの補助定理より）",
-        math: "$$H(E, \\mathcal{E}) \\le H(E) + H(\\mathcal{E}), \\quad H(E|\\mathcal{E}) \\le H(E)$$",
-        note: "等号成立は $E$ と $\\mathcal{E}$ が独立なとき。"
+        name: "テストに出る3つの不等号（2つの重なる円で判断）",
+        math: "$$H(B|A) \\le H(B), \\quad H(A) + H(B) \\ge H(A, B), \\quad H(A|B) \\le H(A, B)$$",
+        note: "重なりゼロ（独立）のときだけイコール。R5 問3 でそのまま出題！"
       }
     ]
   },
   {
     id: "f-markov",
-    title: "マルコフ情報源・定常分布・随伴情報源",
+    title: "④ マルコフ情報源・定常分布・随伴情報源",
     ref: "S4–S5 / M4–M5",
     refUrl: "s1-6.html#s5",
     items: [
       {
-        name: "状態分布の更新と k ステップ遷移",
-        math: "$$\\boldsymbol{\\pi}(k) = \\boldsymbol{\\pi}(0)\\mathbf{P}^k, \\quad P_{i,j}(k) = (\\mathbf{P}^k)_{i,j}$$",
-        note: "各行の和は必ず $1$。R7 問5(下) で $\\mathbf{P}^2$ が出題。"
+        name: "行列の作り方と k ステップ後（横の和は必ず 1！）",
+        math: "$$\\boldsymbol{\\pi}(1) = \\boldsymbol{\\pi}(0)\\mathbf{P}, \\quad \\boldsymbol{\\pi}(2) = \\boldsymbol{\\pi}(1)\\mathbf{P}, \\quad P_{ij}(2) = (\\mathbf{P}^2)_{ij}$$",
+        note: "行＝出発元、列＝行き先。矢印がない場所は $0$。計算後は必ず「各行の和 $= 1$」で検算！"
       },
       {
-        name: "定常分布（平衡方程式）",
-        math: "$$\\boldsymbol{\\pi}\\mathbf{P} = \\boldsymbol{\\pi}, \\quad \\sum_i \\pi_i = 1$$",
-        note: "R5 問5・R7 問5(上) で出題。"
+        name: "定常分布の求め方 ＋ 2状態の逆比裏ワザ",
+        math: "$$\\begin{bmatrix}\\pi_0 & \\pi_1\\end{bmatrix}\\mathbf{P} = \\begin{bmatrix}\\pi_0 & \\pi_1\\end{bmatrix} \\text{ の1本目と } \\pi_0 + \\pi_1 = 1 \\text{ を連立}$$",
+        note: "裏ワザ検算：$\\begin{pmatrix}1-a & a\\\\ b & 1-b\\end{pmatrix}$ なら必ず $\\pi_0 : \\pi_1 = b : a$（互いに移る確率の逆比）！"
       },
       {
-        name: "マルコフ情報源・随伴情報源のエントロピー",
-        math: "$$H(S) = -\\sum_i \\pi_i \\sum_j P_{i,j}\\log_2 P_{i,j}, \\quad H(\\bar{S}) = -\\sum_i \\pi_i \\log_2 \\pi_i$$",
-        note: "常に $H(S) \\le H(\\bar{S})$ が成り立つ。"
+        name: "随伴 vs マルコフのエントロピー（使い分け！）",
+        html: `
+          <ul class="note-list" style="font-size:0.86rem;margin:4px 0;">
+            <li><strong>随伴 $H(\\bar{S})$</strong>（R5 問5③）：<strong>定常分布 $[\\pi_0, \\pi_1]$ だけ</strong>で1回エントロピー計算！（行列は使わない）</li>
+            <li><strong>マルコフ $H(S)$</strong>（M5 ②）：<strong>行列の0行目の $H \\times \\pi_0$ ＋ 1行目の $H \\times \\pi_1$</strong></li>
+          </ul>
+        `,
+        note: "検算：矢印のヒントがある分、必ず $H(S) \\le H(\\bar{S})$ になる！"
       }
     ]
   },
   {
     id: "f-coding",
-    title: "符号化・クラフトの不等式・平均符号長",
+    title: "⑤ 符号化・クラフトの不等式・平均符号長",
     ref: "S6 / M6",
     refUrl: "s1-6.html#s6",
     items: [
       {
-        name: "瞬時復号可能性（語頭条件）",
-        math: "$$\\text{どの符号語も他の符号語のプレフィックスでない} \\iff \\text{全符号語が符号木の葉}$$",
-        note: "瞬時復号可能 $\\implies$ 一意復号可能（逆は成り立たない）。"
+        name: "復号の判定手順（必ず「瞬時 → 一意」の順で！）",
+        html: `
+          <ul class="note-list" style="font-size:0.86rem;margin:4px 0;">
+            <li><strong>① 瞬時復号</strong>：短い符号語が丸ごと別の符号語の「頭」に入っているペアが<strong>1組もなければ ○、あれば ×</strong></li>
+            <li><strong>② 一意復号</strong>：瞬時 ○ なら<strong>自動で ○</strong>！ 瞬時 × なら「2通りに読める例」か「クラフト和 $> 1$」なら ×</li>
+          </ul>
+        `,
+        note: "ひっかけ注意：<code>{0, 01, 011, 111}</code> のように先頭の <code>0</code> が目印の符号は「瞬時 ×・一意 ○」！"
       },
       {
-        name: "クラフトの不等式 / マクミランの不等式",
-        math: "$$\\sum_{i=1}^N r^{-l_i} \\le 1 \\quad (\\text{2元符号なら } \\sum_{i=1}^N 2^{-l_i} \\le 1)$$",
-        note: "瞬時（一意）復号可能な符号が「存在する」ための必要十分条件。等号成立で完全符号。"
+        name: "クラフトの不等式（2元符号のとき）",
+        math: "$$2^{-l_1} + 2^{-l_2} + \\cdots + 2^{-l_N} \\le 1 \\quad (\\text{例：長さ } 1,2,3 \\to \\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8})$$",
+        note: "ちょうど $1$ なら完全符号。瞬時 ○ なら必ず $1$ 以下になる。"
       },
       {
-        name: "平均符号長とその下限（シャノンの第1定理）",
-        math: "$$L = \\sum_{i=1}^N P(s_i) l_i, \\quad \\frac{H(S)}{\\log_2 r} \\le L < \\frac{H(S)}{\\log_2 r} + 1$$",
-        note: "2元瞬時符号（$r=2$）では $H(S) \\le L < H(S) + 1$。"
+        name: "平均符号長（確率 × 桁数の合計）",
+        math: "$$L = P(s_1)\\times l_1 + P(s_2)\\times l_2 + \\cdots \\quad (\\text{2元瞬時符号なら } H(S) \\le L < H(S)+1)$$",
+        note: "分母がそろっている問題（R7 問6）は、分子だけ「確率の分子 × 桁数」を足せば一発！"
       }
     ]
   },
   {
     id: "f-logtable",
-    title: "試験頻出の対数近似値と変形テク",
+    title: "⑥ 試験で与えられる対数表 ＆ 暗記必須の4つ",
     ref: "R5・R7 過去問",
     refUrl: "past-exams.html",
     items: [
       {
-        name: "過去問（R5・R7）で与えられた対数表",
+        name: "過去問（R5・R7）の対数表（試験では問題用紙に載る）",
         html: `
           <div class="table-wrap">
             <table>
@@ -136,12 +148,12 @@ window.FORMULAS_DATA = [
             </table>
           </div>
         `,
-        note: "2のべき乗 $\\log_2 1=0,\\ \\log_2 2=1,\\ \\log_2 4=2,\\ \\log_2 8=3$ は暗記必須。"
+        note: ""
       },
       {
-        name: "分数の対数の分解公式",
-        math: "$$\\log_2 \\frac{a}{b} = \\log_2 a - \\log_2 b, \\quad -\\log_2 \\frac{1}{b} = \\log_2 b$$",
-        note: "例：$-\\frac{7}{10}\\log_2\\frac{7}{10} = -0.7(\\log_2 7 - \\log_2 10) = -0.7(2.8-3.3) = 0.35$。"
+        name: "表に載らない！絶対に暗記する4つ",
+        math: "$$\\log_2 1 = 0, \\quad \\log_2 2 = 1, \\quad \\log_2 4 = 2, \\quad \\log_2 8 = 3$$",
+        note: "おまけ：$\\log_2 16 = 4$。2を何乗したらその数になるか！"
       }
     ]
   }
